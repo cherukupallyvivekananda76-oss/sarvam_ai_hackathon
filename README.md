@@ -17,6 +17,8 @@ Run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` before 
 
 Use a free Neon PostgreSQL database when available. Put its pooled URL in `DATABASE_URL` and its direct URL in `DIRECT_DATABASE_URL`, then run `npm run db:migrate`. Set `DEMO_MODE=false` for connected mode. Do not commit `.env.local`.
 
+The local `.env.local` is now connected to the existing `sravam_hack` Neon project (`production` branch, `neondb` database). It contains the real database URLs plus a generated owner password and session secret. Read `OWNER_PASSWORD` from that ignored local file when signing in; keep it out of screenshots and commits. `.env.example` remains a safe template. `npm run smoke:neon` checks owner authentication and database-backed task create/read/update through the running app. This app uses its existing Next.js routes and `pg` driver, so a separate Neon service deployment is unnecessary.
+
 The connected schema stores owner preferences, call logs, calendar events, sync state, tasks, proposals and encrypted Google OAuth tokens. It does not store raw audio or transcripts. Demo mode uses the same scheduling and availability services with in-memory data; it is intentionally not persistent across restarts.
 
 ## Google Calendar

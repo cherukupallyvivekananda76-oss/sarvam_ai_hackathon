@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "tsx --test tests/*.test.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "smoke:neon": "tsx scripts/neon-smoke.ts"
   },
   "dependencies": {
     "@sarvam/voice-agents-sdk": "^0.0.42",

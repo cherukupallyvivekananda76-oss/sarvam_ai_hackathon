@@ -194,7 +194,7 @@ export async function listTasks(): Promise<Task[]> {
 }
 export async function createTask(task: Task): Promise<void> {
   if (config.demo) { demo().tasks.push(task); return; }
-  await query("INSERT INTO tasks(id,user_id,title,duration_minutes,deadline,priority,status,created_at) VALUES($1,'owner',$2,$3,$4,$5,$6,$7,$8)",[task.id,task.title,task.durationMinutes,task.deadline,task.priority,task.status,task.createdAt]);
+  await query("INSERT INTO tasks(id,user_id,title,duration_minutes,deadline,priority,status,created_at) VALUES($1,'owner',$2,$3,$4,$5,$6,$7)",[task.id,task.title,task.durationMinutes,task.deadline,task.priority,task.status,task.createdAt]);
 }
 export async function updateTask(id:string,status:string):Promise<void> {
   if(config.demo){const task=demo().tasks.find((item)=>item.id===id);if(task)task.status=status;return;}
